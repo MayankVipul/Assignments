@@ -1,0 +1,62 @@
+import { test, expect, Page } from '@playwright/test';
+
+/*
+ * Class Name: LoginPage
+ * Description: Page Object class for Login page of Leaftaps application
+ */
+class LoginPage {
+  readonly page: Page;
+
+  constructor(page: Page) {
+    this.page = page;
+  }
+
+  /**
+   * Method to enter username
+   * @param username - Username to be entered
+   */
+  async enterUsername(username: string) {
+    await this.page.fill('#username', username);
+  }
+
+  /**
+   * Method to enter password
+   * @param password - Password to be entered
+   */
+  async enterPassword(password: string) {
+    await this.page.fill('#password', password);
+  }
+
+  /**
+   * Method to click on login button
+   */
+  async clickLogin() {
+    await this.page.click('.decorativeSubmit');
+  }
+
+  /**
+   * Method to perform login with username and password
+   * @param username - Username to be entered
+   * @param password - Password to be entered
+   */
+  async login(username: string, password: string) {
+    await this.enterUsername(username);
+    await this.enterPassword(password);
+    await this.clickLogin();
+  }
+}
+
+// --------- Test using the Page Object ---------
+test('Leaftaps login test', async ({ page }) => {
+  // Step 1) Navigate to login page
+  await page.goto('http://leaftaps.com/opentaps/control/main');
+
+  // Step 2) Create Page Object
+  const loginPage = new LoginPage(page);
+
+  // Step 3) Perform login
+  await loginPage.login('DemoSalesManager', 'crmsfa');
+
+  // Step 4) Verify title after login
+  await expect(page).toHaveTitle(/Leaftaps/);
+});

@@ -1,0 +1,26 @@
+{
+"model": "openai/gpt-oss-120b",
+"messages": [{
+
+    "role": "system",
+    "content": " You are an AI assistant to convert DOM into Playwright TypeScript code for leaftaps."
+  },
+  {
+    "role": "user",
+    "content": "package week2.day1;\n\nimport java.time.Duration;\nimport org.openqa.selenium.By;\nimport org.openqa.selenium.chrome.ChromeDriver;\nimport io.github.bonigarcia.wdm.WebDriverManager;\n\npublic class Login {\n\t\n\tpublic static void main(String[] args) {\n\t\tWebDriverManager.chromedriver().setup();\n\t\tChromeDriver driver = new ChromeDriver();\n\t\tdriver.get(\"http://leaftaps.com/opentaps\");\n\t\tdriver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));\n\t\tdriver.manage().window().maximize();\n\t\tdriver.findElement(By.id(\"username1\")).sendKeys(\"DemoSalesManager\");\n\t\tdriver.findElement(By.id(\"password\")).sendKeys(\"crmsfa\");\n\t\tdriver.findElement(By.className(\"decorativeSubmit\")).click();\n\t\tString title = driver.getTitle();\n\t\tSystem.out.println(title);\n\t}\n}"
+},
+
+ {
+    "role": "user",
+    "content": "import { test, expect, Page } from '@playwright/test';\n\n/*\n * Class Name: LoginPage\n * Description: Page Object class for Login page of Leaftaps application\n */\nclass LoginPage {\n  readonly page: Page;\n\n  constructor(page: Page) {\n    this.page = page;\n  }\n\n  /**\n   * Method to enter username\n   * @param username - Username to be entered\n   */\n  async enterUsername(username: string) {\n    await this.page.fill('#username', username);\n  }\n\n  /**\n   * Method to enter password\n   * @param password - Password to be entered\n   */\n  async enterPassword(password: string) {\n    await this.page.fill('#password', password);\n  }\n\n  /**\n   * Method to click on login button\n   */\n  async clickLogin() {\n    await this.page.click('.decorativeSubmit');\n  }\n\n  /**\n   * Method to perform login with username and password\n   * @param username - Username to be entered\n   * @param password - Password to be entered\n   */\n  async login(username: string, password: string) {\n    await this.enterUsername(username);\n    await this.enterPassword(password);\n    await this.clickLogin();\n  }\n}\n\n// --------- Test using the Page Object ---------\ntest('Leaftaps login test', async ({ page }) => {\n  // Step 1) Navigate to login page\n  await page.goto('http://leaftaps.com/opentaps/control/main');\n\n  // Step 2) Create Page Object\n  const loginPage = new LoginPage(page);\n\n  // Step 3) Perform login\n  await loginPage.login('DemoSalesManager', 'crmsfa');\n\n  // Step 4) Verify title after login\n  await expect(page).toHaveTitle(/Leaftaps/);\n});"
+},
+
+  {
+    "role": "user",
+    "content": "import { test, expect, Page } from '@playwright/test';\n\n/*\n * Class Name: LoginPage\n * Description: Page Object class for Login page of Leaftaps application\n */\nclass LoginPage {\n  readonly page: Page;\n\n  constructor(page: Page) {\n    this.page = page;\n  }\n\n  /**\n   * Method to enter username\n   * @param username - Username to be entered\n   */\n  async enterUsername(username: string) {\n    await this.page.fill('#username', username);\n  }\n\n  /**\n   * Method to enter password\n   * @param password - Password to be entered\n   */\n  async enterPassword(password: string) {\n    await this.page.fill('#password', password);\n  }\n\n  /**\n   * Method to click on login button\n   */\n  async clickLogin() {\n    await this.page.click('.decorativeSubmit');\n  }\n\n  /**\n   * Method to perform login with username and password\n   * @param username - Username to be entered\n   * @param password - Password to be entered\n   */\n  async login(username: string, password: string) {\n    await this.enterUsername(username);\n    await this.enterPassword(password);\n    await this.clickLogin();\n  }\n}\n\n// --------- Test using the Page Object ---------\ntest('Leaftaps login test', async ({ page }) => {\n  // Step 1) Navigate to login page\n  await page.goto('http://leaftaps.com/opentaps/control/main');\n\n  // Step 2) Create Page Object\n  const loginPage = new LoginPage(page);\n\n  // Step 3) Perform login\n  await loginPage.login('DemoSalesManager', 'crmsfa');\n\n  // Step 4) Verify title after login\n  await expect(page).toHaveTitle(/Leaftaps/);\n});"
+}
+
+
+
+]
+}
